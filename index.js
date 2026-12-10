@@ -1,22 +1,30 @@
-let deckId = ''
-
+let deckId
+let template =''
 function handleClick() {
     fetch("https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/")
         .then(res => res.json())
-        .then(data => deckId = data.deck_id)
-        .then(deckId => console.log(deckId))
+        .then(data => {
+            console.log(data)
+            deckId = data.deck_id
+        })
 }
 
 document.getElementById("new-deck").addEventListener("click", handleClick)
-/**
- * Challenge
- * 
- * Background:
- * The Deck of Cards API expects us to provide the deck id 
- * of the deck we're playing with so it can remember which
- * cards we've already drawn, how many are remaining in the
- * deck, etc.
- * 
- * Task: save the deck_id from the returned data to a local
- * variable so we can use it later
- */
+
+document.getElementById("draw-cards").addEventListener("click", () => {
+    fetch(`https://apis.scrimba.com/deckofcards/api/deck/${deckId}/draw/?count=2`)
+        .then(res => res.json())
+        .then((data) =>
+        {      console.log(data)
+                let array = data.cards
+                console.log(array)
+                for (let i = 0; i < array.length; i++){
+                    template += `<img src = '${array[i].image}'/>`
+                    console.log(template)
+                }
+                document.getElementById('container').innerHTML += template
+                template = ""
+            }
+        )
+})
+
